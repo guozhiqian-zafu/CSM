@@ -1,6 +1,7 @@
 package com.csm.market.ui.home
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
@@ -11,6 +12,7 @@ import com.csm.market.databinding.ItemProductBinding
 import com.csm.market.util.formatPrice
 import com.csm.market.util.GeoUtils
 import com.csm.market.util.formatRelativeTime
+import java.util.Locale
 
 /**
  * 商品列表适配器。
@@ -50,6 +52,7 @@ class ProductAdapter(
             binding.tvOriginalPrice.text = product.originalPrice?.let(::formatPrice).orEmpty()
             binding.tvOriginalPrice.paint.isStrikeThruText = true
             binding.tvCondition.text = product.condition.label
+            bindDiscount(product)
             binding.tvMeta.text = buildString {
                 append(product.location)
                 append(" · ")
@@ -69,6 +72,27 @@ class ProductAdapter(
                     true
                 }
             }
+        }
+
+        /**
+         * 折扣角标：只在「有原价、且确实便宜」时出现。
+         *
+         * 用「几十折」而不是「省了多少元」：在同一屏里，折扣率最能让人一眼比较
+         * 不同价位商品谁更划算，而省钱金额在大件上会显得过于夸张。
+         */
+        private fun bindDiscount(product: Product) {
+            val original = product.originalPrice ?: 0.0
+            val discount = if (original > product.price && original > 0.0) {
+                product.price / original * 10.0
+            } else {
+                null
+            }
+            if (discount == null) {
+                binding.tvDiscount.visibility = View.GONE
+                return
+            }
+            binding.tvDiscount.visibility = View.VISIBLE
+            binding.tvDiscount.text = String.format(Locale.CHINA, "%.1f 折", discount)
         }
     }
 

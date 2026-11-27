@@ -1,14 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="chip_stroke">1dp</dimen>
+    <!-- 间距阶梯：8 的倍数为主，页面左右统一 20dp，比原来的 16dp 更「松」，
+         大留白是这一版视觉冲击力的一部分。 -->
     <dimen name="spacing_xs">4dp</dimen>
     <dimen name="spacing_s">8dp</dimen>
     <dimen name="spacing_m">16dp</dimen>
     <dimen name="spacing_l">24dp</dimen>
-    <dimen name="card_corner">16dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+    <dimen name="page_margin">20dp</dimen>
+
+    <dimen name="chip_stroke">1dp</dimen>
+    <dimen name="chip_height">36dp</dimen>
+
+    <!-- 圆角：卡片 22dp、容器 28dp、按钮 18dp -->
+    <dimen name="card_corner">22dp</dimen>
+    <dimen name="sheet_corner">28dp</dimen>
+    <dimen name="button_corner">18dp</dimen>
+
     <dimen name="cover_thumb_size">96dp</dimen>
-    <dimen name="detail_cover_height">220dp</dimen>
+    <dimen name="detail_cover_height">320dp</dimen>
     <dimen name="icon_size">24dp</dimen>
-    <!-- 发布页缩略图：与「添加」按钮同尺寸，横排看起来整齐 -->
     <dimen name="photo_thumb_size">96dp</dimen>
+
+    <!-- 首页 hero 展开高度：要能让标题、副标题和搜索框都露出来 -->
+    <dimen name="home_hero_height">248dp</dimen>
+    <dimen name="toolbar_height">56dp</dimen>
+
+    <!-- 底部悬浮操作栏高度（详情页） -->
+    <dimen name="bottom_bar_height">72dp</dimen>
+
+    <dimen name="text_display">30sp</dimen>
+    <dimen name="text_price_large">26sp</dimen>
+    <dimen name="text_price">20sp</dimen>
 </resources>

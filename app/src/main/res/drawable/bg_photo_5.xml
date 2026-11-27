@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 占位封面：两色渐变、不画圆角。图片本身由卡片裁切，自己画圆角放大后会露出色块边界 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     <gradient
-        android:angle="45"
+        android:angle="80"
         android:endColor="@color/photo_5_end"
         android:startColor="@color/photo_5_start" />
-    <corners android:radius="12dp" />
 </shape>

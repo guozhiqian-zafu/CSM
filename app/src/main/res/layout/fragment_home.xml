@@ -1,57 +1,147 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- 首页：橙色渐变 hero 随滚动收起，下面接分类筛选与两列商品网格 -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_page">
 
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/app_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            android:id="@+id/collapsing"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/home_hero_height"
+            app:contentScrim="@color/brand_primary"
+            app:expandedTitleTextAppearance="@style/TextAppearance.CSM.Display"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed"
+            app:titleEnabled="false"
+            app:toolbarId="@id/toolbar">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_hero" />
+
+            <View
+                android:layout_width="240dp"
+                android:layout_height="240dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="-80dp"
+                android:layout_marginEnd="-60dp"
+                android:background="@drawable/bg_glow" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_marginBottom="16dp"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/page_margin">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-black"
+                    android:letterSpacing="-0.03"
+                    android:text="@string/app_name"
+                    android:textColor="@color/text_on_gradient"
+                    android:textSize="@dimen/text_display" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/home_hero_subtitle"
+                    android:textColor="@color/text_on_gradient_soft"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:id="@+id/search_entry"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="18dp"
+                    android:background="@drawable/bg_search_pill"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="14dp">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:contentDescription="@string/search_title"
+                        android:src="@drawable/ic_search" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/home_search_hint"
+                        android:textColor="@color/text_on_gradient_soft"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:background="@android:color/transparent"
+                app:layout_collapseMode="pin"
+                app:menu="@menu/menu_home"
+                app:title="" />
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
-
-        <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="@color/bg_card"
-            app:menu="@menu/menu_home"
-            app:title="@string/app_name"
-            app:titleTextAppearance="@style/TextAppearance.CSM.Title" />
-
-        <!-- 离线横幅：网络失败但本地有缓存时才出现，不遮挡内容也不弹窗打断浏览 -->
-        <TextView
-            android:id="@+id/tv_offline_banner"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/bg_offline_banner"
-            android:paddingHorizontal="@dimen/spacing_m"
-            android:paddingVertical="@dimen/spacing_s"
-            android:text="@string/home_offline_banner"
-            android:textColor="@color/text_secondary"
-            android:textSize="12sp"
-            android:visibility="gone"
-            tools:visibility="visible" />
+        android:orientation="vertical"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/bg_card"
-            android:paddingHorizontal="@dimen/spacing_m"
-            android:paddingBottom="@dimen/spacing_s"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/page_margin"
+            android:paddingTop="10dp"
+            android:paddingBottom="6dp"
             android:scrollbars="none">
 
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/chip_group_category"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:chipSpacingHorizontal="@dimen/spacing_s"
                 app:selectionRequired="true"
                 app:singleLine="true"
                 app:singleSelection="true" />
         </HorizontalScrollView>
+
+        <TextView
+            android:id="@+id/tv_offline_banner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/page_margin"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_pill"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:text="@string/home_offline_banner"
+            android:textColor="@color/warning"
+            android:textSize="12sp"
+            android:visibility="gone"
+            tools:visibility="visible" />
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -63,50 +153,34 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
-                android:padding="@dimen/spacing_m"
-                android:scrollbars="vertical" />
+                android:paddingHorizontal="14dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="96dp"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:spanCount="2"
+                tools:listitem="@layout/item_product" />
 
-            <!-- 加载态：骨架屏，形状与真实卡片一致，避免内容到位时整页跳动 -->
-            <LinearLayout
+            <GridLayout
                 android:id="@+id/skeleton_group"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:padding="@dimen/spacing_m"
+                android:layout_height="wrap_content"
+                android:columnCount="2"
+                android:paddingHorizontal="8dp"
+                android:paddingTop="4dp"
                 android:visibility="gone">
 
-                <include
-                    layout="@layout/view_product_skeleton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+                <include layout="@layout/view_product_skeleton" />
 
-                <include
-                    layout="@layout/view_product_skeleton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+                <include layout="@layout/view_product_skeleton" />
 
-                <include
-                    layout="@layout/view_product_skeleton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+                <include layout="@layout/view_product_skeleton" />
 
-                <include
-                    layout="@layout/view_product_skeleton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+                <include layout="@layout/view_product_skeleton" />
+            </GridLayout>
 
-                <include
-                    layout="@layout/view_product_skeleton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-
-            <!-- 空态 / 错误态 -->
             <include
                 android:id="@+id/ui_state"
-                layout="@layout/view_ui_state"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent" />
+                layout="@layout/view_ui_state" />
         </FrameLayout>
     </LinearLayout>
 
@@ -116,8 +190,9 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="@dimen/spacing_l"
-        android:contentDescription="@string/home_publish"
-        android:src="@drawable/ic_publish"
+        android:contentDescription="@string/nav_publish"
         app:backgroundTint="@color/brand_primary"
+        app:elevation="8dp"
+        app:srcCompat="@drawable/ic_publish"
         app:tint="@color/white" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

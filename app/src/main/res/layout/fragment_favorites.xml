@@ -10,7 +10,7 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/bg_card"
+        android:background="@color/bg_page"
         app:title="@string/favorites_title"
         app:titleTextAppearance="@style/TextAppearance.CSM.Title" />
 
@@ -24,11 +24,12 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:paddingHorizontal="@dimen/spacing_m"
+            android:paddingHorizontal="12dp"
             android:paddingTop="@dimen/spacing_s"
             android:paddingBottom="@dimen/spacing_l"
             android:visibility="gone"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+            app:spanCount="2" />
 
         <include
             android:id="@+id/ui_state"

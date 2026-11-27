@@ -11,6 +11,7 @@ import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import com.csm.market.companion.MarketWidgetProvider
 import com.csm.market.databinding.ActivityMainBinding
+import com.csm.market.ui.common.Interactions
 import com.csm.market.util.NotificationHelper
 
 /**
@@ -48,7 +49,12 @@ class MainActivity : AppCompatActivity() {
 
         // 只有一级页面显示底部导航，详情页隐藏
         navController.addOnDestinationChangedListener { _, destination, _ ->
-            binding.bottomNav.isVisible = destination.id in TOP_LEVEL_DESTINATIONS
+            val isTopLevel = destination.id in TOP_LEVEL_DESTINATIONS
+            binding.bottomNav.isVisible = isTopLevel
+            // 切到一级页面时让对应的导航图标弹一下，给「切页成功」一个反馈
+            if (isTopLevel) {
+                Interactions.bounce(binding.bottomNav.findViewById(destination.id))
+            }
         }
 
         requestNotificationPermissionIfNeeded()

@@ -20,7 +20,7 @@
         android:id="@+id/tv_hint"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingHorizontal="@dimen/spacing_m"
+        android:paddingHorizontal="12dp"
         android:paddingBottom="@dimen/spacing_s"
         android:text="@string/my_listings_hint"
         android:textColor="@color/text_tertiary"
@@ -38,10 +38,11 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:paddingHorizontal="@dimen/spacing_m"
+            android:paddingHorizontal="12dp"
             android:paddingBottom="@dimen/spacing_l"
             android:visibility="gone"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+            app:spanCount="2"
             tools:listitem="@layout/item_product" />
 
         <include

@@ -11,7 +11,7 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/bg_card"
+        android:background="@color/bg_page"
         app:navigationIcon="@drawable/ic_back"
         app:navigationIconTint="@color/text_primary"
         app:title="@string/search_title"

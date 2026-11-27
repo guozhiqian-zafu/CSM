@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
     <style name="Theme.CSM" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/brand_primary</item>
         <item name="colorOnPrimary">@color/white</item>
@@ -8,16 +9,95 @@
         <item name="colorSecondary">@color/brand_secondary</item>
         <item name="colorOnSecondary">@color/white</item>
         <item name="colorSurface">@color/bg_card</item>
+        <item name="colorSurfaceVariant">@color/bg_subtle</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/stroke</item>
         <item name="android:colorBackground">@color/bg_page</item>
         <item name="android:windowBackground">@color/bg_page</item>
-        <item name="android:statusBarColor">@android:color/transparent</item>
+        <!-- 状态栏压在橙色 hero 上，用白图标；导航栏跟卡片同色 -->
+        <item name="android:statusBarColor">@color/brand_primary</item>
         <item name="android:navigationBarColor">@color/bg_card</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.CSM.Dialog</item>
     </style>
 
     <style name="Theme.CSM.Splash" parent="Theme.CSM" />
 
-    <!-- 统一标题样式，避免各页面字号不一致 -->
+    <style name="ThemeOverlay.CSM.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.CSM.Sheet</item>
+    </style>
+
+    <style name="ShapeAppearance.CSM.Sheet" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/sheet_corner</item>
+    </style>
+
+    <style name="ShapeAppearance.CSM.Card" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/card_corner</item>
+    </style>
+
+    <!-- 卡片：白底 + 一圈极淡描边代替阴影，浅色背景上更干净 -->
+    <style name="Widget.CSM.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/bg_card</item>
+        <item name="cardCornerRadius">@dimen/card_corner</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/stroke</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="rippleColor">@color/bg_subtle</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.CSM.Card</item>
+    </style>
+
+    <!-- 分类 Chip：胶囊形状，选中填充品牌橙 -->
+    <style name="Widget.CSM.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipMinHeight">@dimen/chip_height</item>
+        <item name="chipCornerRadius">18dp</item>
+        <item name="chipBackgroundColor">@color/bg_card</item>
+        <item name="chipStrokeColor">@color/stroke</item>
+        <item name="chipStrokeWidth">@dimen/chip_stroke</item>
+        <item name="android:textColor">@color/chip_text_color</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="ensureMinTouchTargetSize">false</item>
+    </style>
+
+    <!-- 主按钮：品牌橙实心 + 按压缩放（stateListAnimator 在 v21+ 生效） -->
+    <style name="Widget.CSM.Button.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/brand_primary</item>
+        <item name="cornerRadius">@dimen/button_corner</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:minHeight">52dp</item>
+    </style>
+
+    <style name="Widget.CSM.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">@dimen/button_corner</item>
+        <item name="strokeColor">@color/brand_primary</item>
+        <item name="android:textColor">@color/brand_primary</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">52dp</item>
+    </style>
+
+    <!-- 底部导航：选中项是胶囊底 + 图标上浮，标签保持常显 -->
+    <style name="Widget.CSM.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="itemIconTint">@color/nav_item_color</item>
+        <item name="itemTextColor">@color/nav_item_color</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="android:background">@color/bg_card</item>
+        <item name="android:elevation">0dp</item>
+    </style>
+
+    <style name="ShapeAppearance.CSM.Pill" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- 文本层级 -->
     <style name="TextAppearance.CSM.Title" parent="TextAppearance.Material3.TitleLarge">
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/text_primary</item>
@@ -26,5 +106,28 @@
     <style name="TextAppearance.CSM.Body" parent="TextAppearance.Material3.BodyMedium">
         <item name="android:textColor">@color/text_secondary</item>
         <item name="android:lineSpacingMultiplier">1.35</item>
+    </style>
+
+    <style name="TextAppearance.CSM.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:textSize">@dimen/text_display</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_on_gradient</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <style name="TextAppearance.CSM.Price" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textColor">@color/price_red</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.03</item>
+    </style>
+
+    <style name="TextAppearance.CSM.Label" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textColor">@color/text_tertiary</item>
+        <item name="android:letterSpacing">0.06</item>
+    </style>
+
+    <style name="Widget.CSM.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="titleTextAppearance">@style/TextAppearance.CSM.Title</item>
     </style>
 </resources>

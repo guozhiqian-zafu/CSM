@@ -1,50 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 品牌色：暖橙，二手交易场景里辨识度高，也符合校园氛围 -->
-    <color name="brand_primary">#FF7043</color>
-    <color name="brand_primary_dark">#D84315</color>
-    <color name="brand_primary_container">#FFE0D6</color>
-    <color name="brand_on_primary_container">#3B1100</color>
-    <color name="brand_secondary">#00897B</color>
-    <color name="brand_secondary_container">#C8F0EA</color>
+    <!-- 品牌色：暖橙是校园二手交易里辨识度最高的颜色，也自带「热闹市集」的气息。
+         这版把主色提亮加饱和，并补了一组用于 hero 渐变的色阶。 -->
+    <color name="brand_primary">#FF5A1F</color>
+    <color name="brand_primary_dark">#D63A00</color>
+    <color name="brand_primary_light">#FF8A4C</color>
+    <color name="brand_primary_container">#FFE7DA</color>
+    <color name="brand_on_primary_container">#421300</color>
+    <color name="brand_secondary">#0F9D8A</color>
+    <color name="brand_secondary_container">#CFF3ED</color>
+
+    <!-- 强调色：折扣标签、评分环、少量点缀，避免整屏只有一种橙 -->
+    <color name="accent">#FFC94D</color>
+    <color name="accent_deep">#FF9E1B</color>
 
     <color name="white">#FFFFFFFF</color>
     <color name="black">#FF000000</color>
 
-    <!-- 页面与卡片背景 -->
-    <color name="bg_page">#FFF6F6F8</color>
+    <!-- 页面与卡片背景：偏暖的米白，比冷灰更有「纸感市集」的味道，也让橙色更跳 -->
+    <color name="bg_page">#FFFBF7F3</color>
     <color name="bg_card">#FFFFFFFF</color>
-    <color name="bg_subtle">#FFF0F0F3</color>
-    <color name="divider">#FFE8E8EC</color>
+    <color name="bg_subtle">#FFF5EEE8</color>
+    <color name="bg_tint">#FFFFEFE5</color>
+    <color name="divider">#FFF1E4DA</color>
+    <color name="stroke">#FFF3E5D9</color>
 
     <!-- 文本 -->
-    <color name="text_primary">#FF1F1F24</color>
-    <color name="text_secondary">#FF75757F</color>
-    <color name="text_tertiary">#FFA0A0AA</color>
+    <color name="text_primary">#FF1A161F</color>
+    <color name="text_secondary">#FF6B6472</color>
+    <color name="text_tertiary">#FF9C95A3</color>
+    <color name="text_on_gradient">#FFFFFFFF</color>
+    <color name="text_on_gradient_soft">#D9FFFFFF</color>
 
     <!-- 语义色 -->
-    <color name="price_red">#FFE53935</color>
-    <color name="warning">#FFF29500</color>
-    <color name="success">#FF2E9E5B</color>
+    <color name="price_red">#FFE0332B</color>
+    <color name="price_accent">#FFFF6A00</color>
+    <color name="warning">#FFF59E0B</color>
+    <color name="success">#FF17A673</color>
+
+    <!-- 渐变：从朝阳橙过渡到莓红，是橙色系里最有冲击力的一段 -->
+    <color name="hero_start">#FFFF7A28</color>
+    <color name="hero_mid">#FFFF5233</color>
+    <color name="hero_end">#FFFF2E63</color>
+
+    <!-- 半透明玻璃：压在照片或渐变上，文字可读又不挡画面 -->
+    <color name="glass_white">#33FFFFFF</color>
+    <color name="glass_stroke">#59FFFFFF</color>
+    <color name="scrim_top">#99000000</color>
+    <color name="scrim_bottom">#00000000</color>
+
+    <color name="badge_bg">#FFE0332B</color>
+    <color name="nav_indicator">#FFFFE3D6</color>
 
     <!-- 离线横幅：浅琥珀底，比警告色淡一档，避免像严重错误 -->
-    <color name="bg_offline_banner">#FFFFF4E0</color>
+    <color name="bg_offline_banner">#FFFFF1D6</color>
 
     <!-- 骨架屏（加载占位） -->
-    <color name="bg_skeleton">#FFE9E9EE</color>
-    <color name="bg_skeleton_strong">#FFDCDCE4</color>
+    <color name="bg_skeleton">#FFEDE3DA</color>
+    <color name="bg_skeleton_strong">#FFE2D5C9</color>
 
-    <!-- 商品占位图渐变（后续接入真实图片后仅作为加载占位） -->
+    <!-- 商品占位图渐变（真实图片未到位时作为加载占位） -->
     <color name="photo_1_start">#FFFFCC80</color>
-    <color name="photo_1_end">#FFFF8A65</color>
+    <color name="photo_1_end">#FFFF7A45</color>
     <color name="photo_2_start">#FFB2DFDB</color>
-    <color name="photo_2_end">#FF4DB6AC</color>
+    <color name="photo_2_end">#FF39A79A</color>
     <color name="photo_3_start">#FFBBDEFB</color>
-    <color name="photo_3_end">#FF64B5F6</color>
+    <color name="photo_3_end">#FF4F8EF7</color>
     <color name="photo_4_start">#FFE1BEE7</color>
-    <color name="photo_4_end">#FFBA68C8</color>
+    <color name="photo_4_end">#FFAE63C9</color>
     <color name="photo_5_start">#FFD7CCC8</color>
-    <color name="photo_5_end">#FFA1887F</color>
+    <color name="photo_5_end">#FF8E7368</color>
     <color name="photo_6_start">#FFF0F4C3</color>
-    <color name="photo_6_end">#FFD4E157</color>
+    <color name="photo_6_end">#FFC9D93B</color>
 </resources>

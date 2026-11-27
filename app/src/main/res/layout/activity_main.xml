@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/bg_page"
     android:orientation="vertical">
 
     <androidx.fragment.app.FragmentContainerView
@@ -16,10 +17,11 @@
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_nav"
+        style="@style/Widget.CSM.BottomNav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/bg_card"
-        android:elevation="8dp"
-        app:labelVisibilityMode="labeled"
+        android:background="@drawable/bg_nav_bar"
+        app:itemPaddingBottom="10dp"
+        app:itemPaddingTop="8dp"
         app:menu="@menu/menu_bottom_nav" />
 </LinearLayout>

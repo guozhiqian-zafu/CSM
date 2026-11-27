@@ -1,22 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 深色模式下只覆盖背景与文本，品牌色保持不变 -->
-    <color name="bg_page">#FF121216</color>
-    <color name="bg_card">#FF1E1E24</color>
-    <color name="bg_subtle">#FF2A2A32</color>
-    <color name="divider">#FF33333C</color>
+    <!-- 深色模式：只覆盖背景、分隔线与文本；品牌橙与 hero 渐变保持不变，
+         这样夜间也保留「市集灯火」的暖色，而不是变成一片灰。 -->
+    <color name="bg_page">#FF0F0D13</color>
+    <color name="bg_card">#FF1A161F</color>
+    <color name="bg_subtle">#FF241F2B</color>
+    <color name="bg_tint">#FF2A1C22</color>
+    <color name="divider">#FF2E2735</color>
+    <color name="stroke">#FF332B3B</color>
 
-    <color name="text_primary">#FFF2F2F5</color>
-    <color name="text_secondary">#FFB4B4BE</color>
-    <color name="text_tertiary">#FF7C7C88</color>
+    <color name="text_primary">#FFF7F2F8</color>
+    <color name="text_secondary">#FFB9B1C2</color>
+    <color name="text_tertiary">#FF8A8194</color>
 
-    <color name="brand_primary_container">#FF5A2A1C</color>
-    <color name="brand_on_primary_container">#FFFFDBCE</color>
+    <color name="brand_primary_container">#FF4A1E0C</color>
+    <color name="brand_on_primary_container">#FFFFD9C7</color>
 
-    <!-- 骨架屏在深色下要更暗，否则会变成一块刺眼的亮灰 -->
-    <color name="bg_skeleton">#FF26262E</color>
-    <color name="bg_skeleton_strong">#FF32323C</color>
-
-    <!-- 深色下的离线横幅：暗琥珀，保证文字对比度 ≥ 4.5:1 -->
+    <color name="nav_indicator">#FF3A2330</color>
     <color name="bg_offline_banner">#FF3A2F1F</color>
+
+    <color name="bg_skeleton">#FF241F2B</color>
+    <color name="bg_skeleton_strong">#FF2E2735</color>
 </resources>

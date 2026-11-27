@@ -13,7 +13,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.GridLayoutManager
 import com.csm.market.R
 import com.csm.market.core.ui.UiState
 import com.csm.market.data.model.Product
@@ -55,7 +55,7 @@ class SearchFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
-        binding.rvSearch.layoutManager = LinearLayoutManager(requireContext())
+        binding.rvSearch.layoutManager = GridLayoutManager(requireContext(), GRID_SPAN)
         binding.rvSearch.adapter = adapter
 
         binding.etSearch.doAfterTextChanged { text ->
@@ -140,5 +140,10 @@ class SearchFragment : Fragment() {
         binding.rvSearch.adapter = null
         _binding = null
         super.onDestroyView()
+    }
+
+    private companion object {
+        /** 商品卡是「图在上」的竖版，单列会很空，两列更接近真实二手平台的密度 */
+        const val GRID_SPAN = 2
     }
 }

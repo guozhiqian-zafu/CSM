@@ -15,12 +15,13 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.GridLayoutManager
 import com.csm.market.R
 import com.csm.market.core.ui.UiState
 import com.csm.market.data.model.Product
 import com.csm.market.data.model.ProductCategory
 import com.csm.market.databinding.FragmentHomeBinding
+import com.csm.market.ui.common.Interactions
 import com.csm.market.ui.common.hideState
 import com.csm.market.ui.common.showEmpty
 import com.csm.market.ui.common.showError
@@ -88,12 +89,19 @@ class HomeFragment : Fragment() {
             }
         }
 
-        binding.rvProducts.layoutManager = LinearLayoutManager(requireContext())
+        // 两列网格：一屏能看到更多商品，卡片也更接近「摊位海报」的比例
+        binding.rvProducts.layoutManager = GridLayoutManager(requireContext(), GRID_SPAN)
         binding.rvProducts.adapter = adapter
 
         binding.fabPublish.setOnClickListener {
             findNavController().navigate(R.id.publishFragment)
         }
+
+        // 点整条搜索框进搜索页；按键与悬浮按钮都加缩放反馈
+        binding.searchEntry.setOnClickListener {
+            findNavController().navigate(R.id.action_home_to_search)
+        }
+        Interactions.pressScale(binding.searchEntry, binding.fabPublish)
 
         binding.uiState.btnStateRetry.setOnClickListener { viewModel.retry() }
 
@@ -266,5 +274,8 @@ class HomeFragment : Fragment() {
     private companion object {
         /** 定位最多等 3 秒：室内常常拿不到，等太久用户会以为卡死。 */
         const val LOCATION_TIMEOUT_MS = 3_000L
+
+        /** 首页两列网格 */
+        const val GRID_SPAN = 2
     }
 }

@@ -2,6 +2,7 @@
   通用三态容器：加载中 / 空 / 错误。
   用法：在页面布局里 <include android:id="@+id/ui_state" layout="@layout/view_ui_state" .../>，
   再通过 ui/common/UiStateViews.kt 里的扩展函数切换状态，避免每个页面各写一套 show/hide。
+  图标统一放在浅色圆底里，比直接放一个灰图标更像「插画」，也不会在深色模式下糊成一块。
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -10,7 +11,7 @@
     android:layout_height="match_parent"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="@dimen/spacing_l"
+    android:padding="@dimen/spacing_xl"
     android:visibility="gone"
     tools:visibility="visible">
 
@@ -23,15 +24,15 @@
         android:orientation="vertical">
 
         <ProgressBar
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:indeterminate="true"
             android:indeterminateTint="@color/brand_primary" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_s"
+            android:layout_marginTop="@dimen/spacing_m"
             android:text="@string/state_loading"
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />
@@ -46,21 +47,30 @@
         android:orientation="vertical"
         android:visibility="gone">
 
-        <ImageView
-            android:id="@+id/iv_state_empty_icon"
-            android:layout_width="96dp"
-            android:layout_height="96dp"
-            android:contentDescription="@string/cd_state_icon"
-            android:src="@drawable/ic_empty_box"
-            app:tint="@color/text_tertiary" />
+        <FrameLayout
+            android:layout_width="112dp"
+            android:layout_height="112dp"
+            android:background="@drawable/bg_icon_circle">
+
+            <ImageView
+                android:id="@+id/iv_state_empty_icon"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/cd_state_icon"
+                android:src="@drawable/ic_empty_box"
+                app:tint="@color/brand_primary" />
+        </FrameLayout>
 
         <TextView
             android:id="@+id/tv_state_empty_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_m"
+            android:layout_marginTop="@dimen/spacing_l"
             android:gravity="center"
-            android:textAppearance="@style/TextAppearance.CSM.Title"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold"
             tools:text="@string/home_empty_title" />
 
         <TextView
@@ -69,17 +79,19 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_xs"
             android:gravity="center"
-            android:textAppearance="@style/TextAppearance.CSM.Body"
+            android:lineSpacingExtra="3dp"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
             tools:text="@string/home_empty_desc" />
 
         <!-- 空态的可选行动按钮：只有调用方传了文案才显示（如收藏页的「去逛逛」） -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_state_action"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/Widget.CSM.Button.Primary"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="44dp"
             android:layout_marginTop="@dimen/spacing_l"
-            android:minWidth="120dp"
+            android:minWidth="132dp"
             android:visibility="gone"
             tools:text="@string/favorites_go_shopping"
             tools:visibility="visible" />
@@ -94,21 +106,30 @@
         android:orientation="vertical"
         android:visibility="gone">
 
-        <ImageView
-            android:id="@+id/iv_state_error_icon"
-            android:layout_width="96dp"
-            android:layout_height="96dp"
-            android:contentDescription="@string/cd_state_icon"
-            android:src="@drawable/ic_tag"
-            app:tint="@color/text_tertiary" />
+        <FrameLayout
+            android:layout_width="112dp"
+            android:layout_height="112dp"
+            android:background="@drawable/bg_icon_circle">
+
+            <ImageView
+                android:id="@+id/iv_state_error_icon"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/cd_state_icon"
+                android:src="@drawable/ic_tag"
+                app:tint="@color/brand_primary" />
+        </FrameLayout>
 
         <TextView
             android:id="@+id/tv_state_error_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_m"
+            android:layout_marginTop="@dimen/spacing_l"
             android:gravity="center"
-            android:textAppearance="@style/TextAppearance.CSM.Title"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold"
             tools:text="@string/error_network_title" />
 
         <TextView
@@ -117,16 +138,18 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_xs"
             android:gravity="center"
-            android:textAppearance="@style/TextAppearance.CSM.Body"
+            android:lineSpacingExtra="3dp"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
             tools:text="@string/error_network_desc" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_state_retry"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/Widget.CSM.Button.Primary"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_m"
-            android:minWidth="120dp"
+            android:layout_height="44dp"
+            android:layout_marginTop="@dimen/spacing_l"
+            android:minWidth="132dp"
             android:text="@string/state_retry" />
     </LinearLayout>
 </LinearLayout>
